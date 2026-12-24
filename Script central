@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Noctis RP | Loja de moedas</title>
+<meta name="claude:search" content="Loja de moedas para um servidor de Minecraft RP com tema de morcegos. Mostra nove pacotes de 10 a 1000 moedas com preços em reais, explica a compra em três passos e leva ao Discord da Bit Store. Visual escuro em vinho e azul-marinho.">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070914;--navy:#101a39;--wine:#701631;--red:#e32646;--txt:#f4f2f6;--mut:#b4b6c8;--gold:#f2c14e;--head:'Grenze Gotisch',Georgia,serif;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--txt);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0);background:var(--bg);z-index:30}
+a{color:inherit;text-decoration:none}svg{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3,.logo{font-family:var(--head);line-height:1.02}h2{font-size:clamp(2.4rem,6vw,3.8rem)}
+.w{width:min(1140px,92%);margin:auto;position:relative;z-index:2}
+header{position:sticky;top:env(safe-area-inset-top,0);z-index:20;background:#070914ee;border-bottom:1px solid #70163188}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-size:1.9rem;display:flex;gap:8px;align-items:center}.logo svg{width:40px;color:var(--red)}
+#menu{display:flex;gap:28px;font-weight:600;font-size:.92rem}
+#menu a{padding:6px 0;background:linear-gradient(var(--red),var(--red)) left bottom/0 2px no-repeat;transition:.3s}#menu a:hover{background-size:100% 2px}
+#burger{display:none;background:none;border:1px solid var(--wine);color:var(--txt);border-radius:8px;padding:7px 12px;font:inherit}
+.btn{display:inline-block;border:1px solid var(--red);background:var(--red);color:#fff;padding:12px 24px;border-radius:6px;font:800 .85rem Manrope,sans-serif;cursor:pointer;transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 26px #e32646aa}.ghost{background:transparent}
+.hero{min-height:620px;display:grid;align-items:center;background:var(--navy);position:relative;overflow:hidden;padding:50px 0 110px}
+.blob{position:absolute;left:-270px;top:-60px;width:360px;height:560px;background:var(--wine);border-radius:40% 60% 55% 45%;box-shadow:24px 0 0 #e3264633}
+.hg{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center}
+h1{font-size:clamp(3.1rem,7vw,5.6rem)}.hero p{color:var(--mut);max-width:44ch;margin:18px 0 28px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.frame{position:relative;transition:transform .2s}
+.cut{border-radius:48% 8% 46% 40%/42% 8% 52% 48%;overflow:hidden;border-bottom:14px solid var(--red);box-shadow:-18px 22px 0 var(--wine),0 40px 70px #0008;aspect-ratio:6/5}.cut svg{width:100%;height:100%}
+.coin{position:absolute;width:64px;animation:float 4s ease-in-out infinite}
+.wave{position:absolute;bottom:-1px;left:0;width:100%;height:80px;fill:var(--bg)}
+section{padding:80px 0;position:relative}#loja{overflow:hidden}.sub{color:var(--mut);max-width:58ch;margin:10px 0 38px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:linear-gradient(160deg,#141b36,#0b0e1d);border:1px solid #701631;border-radius:8px 34px;padding:24px;text-align:center;position:relative;transition:transform .3s,box-shadow .3s,opacity .7s}
+.card:hover{transform:translateY(-8px);box-shadow:0 14px 40px #e3264655}
+.card svg{width:74px;margin:0 auto 6px;transition:.4s}.card:hover svg{transform:rotate(-8deg) scale(1.15)}
+.card h3{font-size:2.1rem}.card p{color:var(--mut);font-size:.86rem;min-height:3em}
+.price{font-size:2rem;font-weight:800;margin:8px 0 14px}.card .btn{width:100%}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.hot{border:2px solid transparent;background:linear-gradient(160deg,#2a1230,#0d1022) padding-box,conic-gradient(from var(--a),var(--wine),var(--red),#24377a,var(--wine)) border-box;animation:spin 5s linear infinite}
+.tag{position:absolute;top:-13px;left:50%;translate:-50%;background:var(--gold);color:#201500;font-weight:800;font-size:.75rem;padding:2px 14px;border-radius:4px;white-space:nowrap}
+.how{background:var(--navy);border-radius:50% 50% 0 0/50px 50px 0 0}
+.how ol{list-style:none;padding:0}.how li{background:#070914aa;border-radius:8px 34px;padding:26px;border-top:3px solid var(--red)}
+.num{font:800 4.2rem var(--head);color:var(--red)}li p,.ben p{color:var(--mut)}li svg,.ben svg{width:40px;fill:none;stroke:var(--red);stroke-width:1.7}
+.why{display:grid;grid-template-columns:1fr 1.3fr;gap:44px;align-items:center}
+.ben{display:grid;grid-template-columns:1fr 1fr;gap:18px}.ben div{background:#101428;padding:24px;border-radius:30px 8px;box-shadow:0 0 30px #70163144;transition:.3s}.ben div:hover{box-shadow:0 0 34px #e3264666;translate:0 -5px}.ben div:nth-child(even){position:relative;top:24px}
+.ben h3{font-size:1.5rem;margin:10px 0 4px}
+footer{border-top:4px solid var(--wine);padding:48px 0 30px;background:#04050c;position:relative;z-index:2}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;color:var(--mut)}.fg b{color:var(--txt);display:block}.fg a{display:block}
+.legal{border-top:1px solid #ffffff1a;margin-top:30px;padding-top:18px;font-size:.8rem;color:var(--mut)}
+.bat{position:fixed;width:44px;color:#c52a4c;opacity:.3;pointer-events:none;z-index:1;left:-60px;animation:fly linear infinite}
+.side{position:absolute;width:150px;color:var(--wine);opacity:.45;right:-30px;top:40px;pointer-events:none}
+.dot{position:fixed;width:3px;height:3px;border-radius:9px;background:var(--red);opacity:.5;pointer-events:none;animation:rise linear infinite}
+.js .rv{opacity:0;transform:translateY(34px)}.rv{transition:opacity .7s,transform .7s}.js .rv.on{opacity:1;transform:none}.js .card.on:hover{transform:translateY(-8px)}
+dialog{margin:auto;background:#11162c;color:var(--txt);border:1px solid var(--red);border-radius:8px 30px;padding:30px;max-width:min(420px,92vw)}dialog::backdrop{background:#000b}dialog p{margin:10px 0 20px;color:var(--mut)}
+@keyframes spin{to{--a:360deg}}@keyframes float{50%{translate:0 -16px}}
+@keyframes fly{to{translate:calc(100vw + 130px) -18vh}}@keyframes rise{from{translate:0 105vh}to{translate:30px -10vh}}
+@media(max-width:860px){.hg,.why{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1fr}.how .grid{grid-template-columns:1fr}
+#burger{display:block}#menu{display:none;position:absolute;left:0;right:0;top:68px;background:var(--bg);flex-direction:column;padding:16px 6%;gap:8px}#menu.open{display:flex}}
+@media(max-width:500px){.grid,.ben{grid-template-columns:1fr}.ben div:nth-child(even){top:0}.frame{width:92%;margin-left:6%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.bat,.dot{display:none}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+<symbol id="bat" viewBox="0 0 100 50"><path fill="currentColor" d="M50 14l5-9 2 11c10-2 18-9 25-14 1 10 8 17 18 20-10 1-14 6-15 14-7-6-13-4-16 4-6-6-12-3-19 9-7-12-13-15-19-9-3-8-9-10-16-4-1-8-5-13-15-14C10 19 17 12 18 2c7 5 15 12 25 14l2-11z"/></symbol>
+<symbol id="moeda" viewBox="0 0 64 64"><path fill="#9a6a12" d="M20 4h24v4h8v8h8v32h-8v8h-8v4H20v-4h-8v-8H4V16h8V8h8z"/><path fill="#f2c14e" d="M20 8h24v4h6v6h6v28h-6v6h-6v4H20v-4h-6v-6H8V18h6v-6h6z"/><use href="#bat" x="12" y="21" width="40" height="20" color="#701631"/></symbol>
+</svg>
+
+<header><nav class="w">
+<a class="logo" href="#inicio"><svg viewBox="0 0 100 50"><use href="#bat"/></svg><span data-nome></span></a>
+<button id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+<div id="menu"><a href="#inicio">Início</a><a href="#loja">Loja</a><a href="#sobre">Sobre</a><a href="#como">Como comprar</a></div>
+</nav></header>
+
+<main>
+<div class="hero" id="inicio"><div class="blob"></div>
+<div class="w hg">
+<div><h1>A noite tem seu próprio tesouro</h1>
+<p>Garanta suas moedas e construa a história do seu personagem no reino dos morcegos.</p>
+<div class="acts"><a class="btn" href="#loja">VER KITS</a><a class="btn ghost" href="#como">COMO COMPRAR</a></div></div>
+<div class="frame" id="frame">
+<div class="cut"><svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" role="img" aria-label="Castelo em blocos sob a lua vermelha">
+<path fill="#1b1432" d="M0 0h600v500H0z"/><path fill="#c92a49" d="M370 60h100v20h20v100h-20v20H370v-20h-20V80h20z"/>
+<path fill="#31234d" d="M0 330h80v-50h70v30h60v-60h90v60h100v-40h80v50h120v180H0z"/>
+<path fill="#0b0d1b" d="M150 400V190h20v-30h20v30h20v-30h20v30h20v90h30V130h20v-30h20V70h20v30h20v30h20v150h30v-90h20v-30h20v30h20v-30h20v30h20v210z"/>
+<path fill="#f2c14e" d="M185 225h20v30h-20zM320 165h20v30h-20zM450 240h20v30h-20zM300 350h50v60h-50z"/>
+<path fill="#701631" d="M0 400h600v20H0z"/><path fill="#2a1a22" d="M0 420h600v80H0z"/>
+<path fill="#3d2430" d="M20 430h40v20H20zm110 30h40v20h-40zm120-25h40v20h-40zm150 35h40v20h-40zm100-40h40v20h-40z"/>
+<use href="#bat" x="70" y="80" width="110" height="55" color="#0b0d1b"/><use href="#bat" x="220" y="50" width="60" height="30" color="#0b0d1b"/></svg></div>
+<svg class="coin" viewBox="0 0 64 64" style="left:-10px;bottom:30%"><use href="#moeda"/></svg>
+<svg class="coin" viewBox="0 0 64 64" style="right:0;bottom:-20px;animation-delay:-2s"><use href="#moeda"/></svg>
+</div></div>
+<svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 30Q180 90 360 40Q440 75 540 45Q760-10 980 50Q1200 100 1440 10V80H0z"/></svg>
+</div>
+
+<section id="loja"><svg class="side" viewBox="0 0 100 50"><use href="#bat"/></svg><div class="w">
+<h2>Escolha seu kit</h2><p class="sub">Nove pacotes, do primeiro trocado ao cofre cheio. O valor exibido é o preço do kit.</p>
+<div class="grid" id="kits"></div></div></section>
+
+<section class="how" id="como"><div class="w"><h2>Como comprar</h2><p class="sub">Três passos entre você e suas moedas.</p>
+<ol class="grid">
+<li class="rv"><span class="num">01</span><svg viewBox="0 0 24 24"><path d="M4 8h16l-1 12H5zM8 8a4 4 0 018 0"/></svg><h3>Escolha seu kit</h3><p>Selecione a quantidade de moedas que deseja adquirir.</p></li>
+<li class="rv"><span class="num">02</span><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg><h3>Realize o pagamento</h3><p>Pague pelo método disponibilizado pela loja.</p></li>
+<li class="rv"><span class="num">03</span><svg viewBox="0 0 24 24"><path d="M4 9h16v11H4zM4 9l2-5h12l2 5M10 13h4"/></svg><h3>Receba suas moedas</h3><p>Após a confirmação, as moedas são entregues dentro do servidor.</p></li>
+</ol></div></section>
+
+<section id="sobre"><div class="w why">
+<div class="rv"><h2>Por que comprar aqui</h2><p class="sub">A <span data-nome></span> é a loja de moedas de um servidor de Minecraft RP onde cada personagem escreve sua própria lenda depois que o sol se põe.</p><a class="btn" href="#loja">VER KITS</a></div>
+<div class="ben rv">
+<div><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><h3>Compra simples e rápida</h3><p>Escolha o kit e siga para o pagamento.</p></div>
+<div><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><h3>Para cada jogador</h3><p>Pacotes de 10 a 1000 moedas.</p></div>
+<div><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8 12l3 3 5-6"/></svg><h3>Ambiente seguro</h3><p>Nunca pedimos a senha da sua conta.</p></div>
+</div></div></section>
+</main>
+
+<footer><div class="w"><div class="fg">
+<div><span class="logo" data-nome></span><p>Moedas para a sua história no servidor.</p></div>
+<div><b>Navegação</b><a href="#inicio">Início</a><a href="#loja">Loja</a><a href="#sobre">Sobre</a><a href="#como">Como comprar</a></div>
+<div><b>Comunidade</b><p><a class="btn ghost" style="display:inline-block" href="https://discord.gg/sqbNdpmNe" target="_blank" rel="noopener">Entrar no Discord</a></p></div></div>
+<p class="legal">© 2026 <span data-nome></span>. Todos os direitos reservados. Loja de um servidor independente de Minecraft RP, sem afiliação ou endosso da Mojang Studios ou da Microsoft.</p></div></footer>
+
+<dialog id="aviso"><h3 id="at"></h3><p id="ap"></p><form method="dialog"><button class="btn">Entendi</button></form></dialog>
+
+<script>
+// ===== EDITE AQUI: nome e links de pagamento (começando com https://) =====
+const LOJA={nome:"Bit Store"};
+const KITS=[ // moedas, preço, descrição, link de pagamento
+[10,"0,99","Um trocado para começar.",""],
+[15,"1,49","Um reforço para a bolsa.",""],
+[20,"1,99","Para os primeiros planos.",""],
+[50,"3,49","Bolsa de viajante.",""],
+[100,"5,99","Reserva de aventureiro.",""],
+[200,"9,99","Cofre de mercador.",""],
+[500,"17,99","Fortuna de nobre.",""],
+[700,"23,99","Tesouro do castelo.",""],
+[1000,"29,99","O cofre do senhor da noite.",""]];
+// ================================================================
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+$$('[data-nome]').forEach(e=>e.textContent=LOJA.nome);
+$('#kits').innerHTML=KITS.map(([q,p,d],i)=>`<article class="card rv${q>=200?' hot':''}" style="transition-delay:${i%3*.1}s">
+${q==1000?'<span class="tag">MAIOR PACOTE</span>':''}<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#moeda"/></svg>
+<h3>${q} moedas</h3><p>${d}</p><div class="price">R$ ${p}</div>
+<button class="btn" data-kit="${i}" aria-label="Adquirir kit de ${q} moedas">ADQUIRIR KIT</button></article>`).join('');
+function abrir(url,titulo,texto){if(url){window.open(url,'_blank','noopener');return}$('#at').textContent=titulo;$('#ap').textContent=texto;$('#aviso').showModal()}
+document.addEventListener('click',e=>{const k=e.target.closest('[data-kit]');
+if(k){const[q,p,,url]=KITS[k.dataset.kit];abrir(url,`Kit de ${q} moedas: R$ ${p}`,'O pagamento deste kit ainda não está disponível. Nenhuma cobrança foi feita.')}});
+const menu=$('#menu'),bg=$('#burger');
+const fechar=()=>{menu.classList.remove('open');bg.setAttribute('aria-expanded',false)};
+bg.onclick=()=>bg.setAttribute('aria-expanded',menu.classList.toggle('open'));
+menu.onclick=fechar;addEventListener('keydown',e=>e.key=='Escape'&&fechar());
+if('IntersectionObserver'in window){document.documentElement.classList.add('js');
+const io=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target);setTimeout(()=>x.target.style.transitionDelay='',1000)}}),{threshold:.1});$$('.rv').forEach(e=>io.observe(e))}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+const add=h=>document.body.insertAdjacentHTML('beforeend',h),r=n=>Math.random()*n;
+for(let i=0;i<5;i++)add(`<svg class="bat" viewBox="0 0 100 50" style="top:${20+r(70)}%;width:${24+r(30)}px;animation-duration:${16+r(18)}s;animation-delay:-${r(30)}s"><use href="#bat"/></svg>`);
+for(let i=0;i<18;i++)add(`<i class="dot" style="left:${r(98)}%;top:0;animation-duration:${12+r(16)}s;animation-delay:-${r(28)}s"></i>`);
+addEventListener('scroll',()=>{$('.blob').style.translate=`0 ${scrollY*.18}px`;$('.side').style.translate=`0 ${scrollY*.08}px`},{passive:true});
+$('.hero').addEventListener('pointermove',e=>$('#frame').style.transform=`translate(${(e.clientX/innerWidth-.5)*14}px,${(e.clientY/innerHeight-.5)*10}px)`)}
+</script>
+</body>
+</html>
